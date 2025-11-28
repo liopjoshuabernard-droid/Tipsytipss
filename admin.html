@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+    body.booknow-bg {
+      background: linear-gradient(135deg, rgba(229,152,169,0.5), rgba(255,240,245,0.8));
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .admin-container {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 50px 45px;
+      width: 100%;
+      max-width: 700px;
+      margin: 80px auto;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+    .admin-container h3 {
+      color: #E598A9;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-buttons .btn {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #161515;
+      padding: 12px 25px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .nav-buttons .btn:hover {
+      background: rgba(255,255,255,0.35);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+    }
+    .btn-primary {
+      background-color: #E598A9;
+      border: none;
+      padding: 12px 35px;
+      color: #000000;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 20px;
+    }
+    .btn-primary:hover { background-color: #d17e94; }
+    table.table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    table.table th, table.table td {
+      padding: 12px 15px;
+      text-align: left;
+      color: #000000;
+    }
+    table.table th { background: rgba(229,152,169,0.8); }
+    table.table tr:nth-child(even) { background: rgba(255,255,255,0.1); }
+    .hidden { display: none; }
+  </style>
+</head>
+
+<body class="booknow-bg">
+
+<div class="admin-container">
+  <h3>Admin Dashboard</h3>
+
+  <div class="nav-buttons">
+    <button class="btn" id="appointmentsBtn">View Appointments</button>
+    <button class="btn" id="usersBtn">View Users</button>
+  </div>
+
+  <button class="btn-primary" onclick="logout()">Logout</button>
+
+  <!-- Appointments Section -->
+  <div id="appointmentsSection">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Service</th>
+          <th>Date</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="appointments"></tbody>
+    </table>
+  </div>
+
+  <!-- Users Section -->
+  <div id="usersSection" class="hidden">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Password</th>
+        </tr>
+      </thead>
+      <tbody id="users"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  // Prevent access without login
+  if (!localStorage.getItem("adminName")) {
+      alert("You must login first");
+      window.location.href = "login.html";
+  }
+
+  // Load data from localStorage
+  const appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+
+  const tableAppointments = document.getElementById("appointments");
+  const tableUsers = document.getElementById("users");
+
+  // Render appointments
+  function renderAppointments() {
+      tableAppointments.innerHTML = "";
+      appointments.forEach(a => {
+          const row = document.createElement("tr");
+          row.innerHTML = `<td>${a.name}</td>
+                           <td>${a.email}</td>
+                           <td>${a.service}</td>
+                           <td>${a.date}</td>
+                           <td>${a.time}</td>`;
+          tableAppointments.appendChild(row);
+      });
+  }
+
+  // Render users
+  function renderUsers() {
+      tableUsers.innerHTML = "";
+      users.forEach(u => {
+          const row = document.createElement("tr");
+          row.innerHTML = `<td>${u.name}</td>
+                           <td>${u.email}</td>
+                           <td>${u.password}</td>`;
+          tableUsers.appendChild(row);
+      });
+  }
+
+  // Initial render
+  renderAppointments();
+  renderUsers();
+
+  // Toggle sections
+  document.getElementById("appointmentsBtn").onclick = () => {
+      document.getElementById("appointmentsSection").classList.remove("hidden");
+      document.getElementById("usersSection").classList.add("hidden");
+  };
+
+  document.getElementById("usersBtn").onclick = () => {
+      document.getElementById("appointmentsSection").classList.add("hidden");
+      document.getElementById("usersSection").classList.remove("hidden");
+  };
+
+  // Logout
+  function logout() {
+      localStorage.removeItem("adminName");
+      window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>

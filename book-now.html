@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Now - TipsyTips Salon</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="booknow-bg">
+
+  <!-- Header -->
+  <header class="booknow-header glass-header">
+    <div class="logo">
+      <a href="index.html"><img src="images/logos.png" alt="TipsyTips Logo"></a>
+    </div>
+  </header>
+
+  <!-- Booking Card -->
+  <div class="booknow-card glass-card shadow-lg">
+    <h2 class="booknow-title">Book Your Appointment</h2>
+    <p class="booknow-subtitle">Step-by-step booking process</p>
+
+    <form id="bookForm">
+
+      <!-- Step 1 -->
+      <div class="tab">
+        <h3>Step 1: Your Information</h3>
+        <input type="text" id="customerName" class="book-input" placeholder="Full Name" required>
+        <input type="email" id="customerEmail" class="book-input" placeholder="Email" required>
+        <input type="tel" id="customerPhone" class="book-input" placeholder="Phone Number" required>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="tab">
+        <h3>Step 2: Service & Schedule</h3>
+        <select id="serviceSelect" class="book-input" required>
+          <option value="">-- Select Service --</option>
+          <option value="regular">💅 Regular Nail - ₱600</option>
+          <option value="standard">✨ Standard Nail - ₱1,500</option>
+          <option value="premium">🌸 Premium Nail - ₱3,000</option>
+        </select>
+        <div class="form-row">
+          <input type="date" id="appointmentDate" class="book-input" required>
+          <input type="time" id="appointmentTime" class="book-input" required>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="tab">
+        <h3 class="tab-title">Step 3: Payment</h3>
+
+       <div class="payment-section">
+  <h4 class="section-subtitle">Choose Payment Method</h4>
+
+  <div class="payment-options">
+    <label class="payment-option">
+      <input type="radio" name="paymentMethod" value="Card" required>
+      <span class="method-label">BPI / MasterCard</span>
+      <img src="images/bpi.png" alt="BPI" class="payment-logo">
+      <img src="images/mastercard.png" alt="MasterCard" class="payment-logo">
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="paymentMethod" value="Gcash" required>
+      <span class="method-label">Gcash</span>
+      <img src="images/gcash.png" alt="Gcash" class="payment-logo">
+    </label>
+  </div>
+
+  <div class="card-details">
+    <input type="text" id="cardName" class="book-input" placeholder="Name on Card">
+    <input type="text" id="cardNumber" class="book-input" placeholder="Card Number">
+    <div class="form-row">
+      <input type="text" id="cardCVV" class="book-input half" placeholder="CVV">
+      <input type="text" id="cardExpiry" class="book-input half" placeholder="MM/YY">
+    </div>
+  </div>
+
+  <div class="gcash-details" style="display:none;">
+    <input type="text" id="gcashNumber" class="book-input" placeholder="Gcash Number">
+  </div>
+</div>
+
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="nav-buttons">
+        <button type="button" class="prev-btn btn" onclick="nextPrev(-1)">Previous</button>
+        <button type="button" class="next-btn btn" onclick="nextPrev(1)">Next</button>
+      </div>
+
+      <div class="steps">
+        <span class="step"></span>
+        <span class="step"></span>
+        <span class="step"></span>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    var currentTab = 0;
+    showTab(currentTab);
+
+    function showTab(n) {
+      var x = document.getElementsByClassName("tab");
+      x[n].style.display = "block";
+      document.querySelector(".prev-btn").style.display = n == 0 ? "none" : "inline";
+      document.querySelector(".next-btn").innerHTML = n == (x.length - 1) ? "Book Now" : "Next";
+      fixStepIndicator(n);
+    }
+
+    function nextPrev(n) {
+      var x = document.getElementsByClassName("tab");
+      if (n == 1 && !validateForm()) return false;
+      x[currentTab].style.display = "none";
+      currentTab += n;
+      if (currentTab >= x.length) {
+        submitForm();
+        return false;
+      }
+      showTab(currentTab);
+    }
+
+    function validateForm() {
+      var x, y, valid = true;
+      x = document.getElementsByClassName("tab");
+      y = x[currentTab].getElementsByTagName("input");
+      for (var i = 0; i < y.length; i++) {
+        if (y[i].value == "" && y[i].hasAttribute("required")) {
+          y[i].className += " invalid";
+          valid = false;
+        }
+      }
+      if (valid) document.getElementsByClassName("step")[currentTab].className += " finish";
+      return valid;
+    }
+
+    function fixStepIndicator(n) {
+      var i, x = document.getElementsByClassName("step");
+      for (i = 0; i < x.length; i++) {
+        x[i].className = x[i].className.replace(" active", "");
+      }
+      x[n].className += " active";
+    }
+
+    function submitForm() {
+      Swal.fire({
+        title: "Appointment Confirmed!",
+        text: "Thank you for choosing TipsyTips! We'll message you shortly.",
+        icon: "success",
+        confirmButtonColor: "#E598A9"
+      });
+      document.getElementById("bookForm").reset();
+      currentTab = 0;
+      showTab(currentTab);
+    }
+  </script>
+  <script src="js/payment-toggle.js"></script>
+</body>
+</html>

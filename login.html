@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login/Register - TipsyTips Salon</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="login-bg">
+
+  <!-- Logo Top -->
+  <div class="logo_section">
+    <div class="full">
+      <div class="center-desk">
+        <div class="logo">
+          <a href="index.html"><img src="images/logos.png" alt="Milina Logo" /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login/Register/Admin Card -->
+  <div class="login-card">
+    <h2 id="formTitle">Client Login</h2>
+
+    <!-- Client Login Form -->
+    <form id="loginForm">
+      <input type="email" class="login-input" id="loginEmail" placeholder="Email Address" required>
+      <input type="password" class="login-input" id="loginPassword" placeholder="Password" required>
+      <button type="submit" class="login-btn">Login</button>
+      <p class="text-center mt-2">
+        Don't have an account? <span class="toggle-link" id="showRegister">Register here</span><br>
+        Are you admin? <span class="toggle-link" id="showAdmin">Login as Admin</span>
+      </p>
+    </form>
+
+    <!-- Client Register Form -->
+    <form id="registerForm" class="hidden">
+      <input type="text" class="login-input" id="regName" placeholder="Full Name" required>
+      <input type="email" class="login-input" id="regEmail" placeholder="Email Address" required>
+      <input type="password" class="login-input" id="regPassword" placeholder="Password" required>
+      <input type="password" class="login-input" id="regConfirmPassword" placeholder="Confirm Password" required>
+      <button type="submit" class="login-btn">Register</button>
+      <p class="text-center mt-2">
+        Already have an account? <span class="toggle-link" id="showLogin">Login here</span>
+      </p>
+    </form>
+
+    <!-- Admin Login Form -->
+    <form id="adminForm" class="hidden">
+      <input type="email" class="login-input" id="adminEmail" placeholder="Admin Email" required>
+      <input type="password" class="login-input" id="adminPassword" placeholder="Password" required>
+      <button type="submit" class="login-btn">Admin Login</button>
+      <p class="text-center mt-2">
+        Back to <span class="toggle-link" id="showClient">Client Login</span>
+      </p>
+    </form>
+
+    <a href="index.html" class="back-home">← Back to Home</a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Demo client account
+    const clientAccount = {
+      email: "liopjosh@gmail.com",
+      password: "12345",
+      name: "Joshua User"
+    };
+
+    // Demo admin account
+    const adminAccount = {
+      email: "admin@tipsytips.com",
+      password: "admin123",
+      name: "Admin"
+    };
+
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const adminForm = document.getElementById("adminForm");
+    const formTitle = document.getElementById("formTitle");
+
+    // Toggle Forms
+    document.getElementById("showRegister").addEventListener("click", () => {
+      loginForm.classList.add("hidden");
+      registerForm.classList.remove("hidden");
+      adminForm.classList.add("hidden");
+      formTitle.innerText = "Client Register";
+    });
+
+    document.getElementById("showLogin").addEventListener("click", () => {
+      loginForm.classList.remove("hidden");
+      registerForm.classList.add("hidden");
+      adminForm.classList.add("hidden");
+      formTitle.innerText = "Client Login";
+    });
+
+    document.getElementById("showAdmin").addEventListener("click", () => {
+      loginForm.classList.add("hidden");
+      registerForm.classList.add("hidden");
+      adminForm.classList.remove("hidden");
+      formTitle.innerText = "Admin Login";
+    });
+
+    document.getElementById("showClient").addEventListener("click", () => {
+      loginForm.classList.remove("hidden");
+      registerForm.classList.add("hidden");
+      adminForm.classList.add("hidden");
+      formTitle.innerText = "Client Login";
+    });
+
+    // Client Login
+    loginForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+
+      if(email === clientAccount.email && password === clientAccount.password){
+        localStorage.setItem("userName", clientAccount.name);
+        Swal.fire("Login Successful!", "Welcome, " + clientAccount.name, "success")
+        .then(() => { window.location.href = "index.html"; });
+      } else {
+        Swal.fire("Login Failed", "Incorrect email or password.", "error");
+      }
+    });
+
+    // Client Register
+    registerForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      const name = document.getElementById("regName").value;
+      const email = document.getElementById("regEmail").value;
+      const password = document.getElementById("regPassword").value;
+      const confirmPassword = document.getElementById("regConfirmPassword").value;
+
+      if(password !== confirmPassword){
+        Swal.fire("Registration Failed", "Passwords do not match.", "error");
+        return;
+      }
+
+      localStorage.setItem("userName", name);
+      localStorage.setItem("userEmail", email);
+      localStorage.setItem("userPassword", password);
+
+      Swal.fire("Registration Successful!", "Welcome, " + name, "success")
+      .then(() => { document.getElementById("showLogin").click(); });
+    });
+
+    // Admin Login (redirect to admin.html instead of PHP)
+    adminForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value;
+      const password = document.getElementById("adminPassword").value;
+
+      if(email === adminAccount.email && password === adminAccount.password){
+        localStorage.setItem("adminName", adminAccount.name);
+        Swal.fire("Admin Login Successful!", "Redirecting to Admin Dashboard", "success")
+        .then(() => { window.location.href = "admin.html"; });
+      } else {
+        Swal.fire("Login Failed", "Incorrect admin credentials.", "error");
+      }
+    });
+  </script>
+
+</body>
+</html>
